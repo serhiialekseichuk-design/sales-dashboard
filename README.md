@@ -41,3 +41,11 @@ Then run:
 Data Analytics | Python | Excel | SQL | Automation
 
 📍 Switzerland 🇨🇭
+
+## 📬 Contact
+
+Telegram: [@serhii_data](https://t.me/serhii_data)
+
+LinkedIn: [Serhii Alekseichuk](https://www.linkedin.com/in/serhii-alekseichuk-037641407?utm_source=share_via&utm_content=profile&utm_medium=member_android)
+
+Fiverr: [My Fiverr Profile](https://www.fiverr.com/s/99m5Bdd)
