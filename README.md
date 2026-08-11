@@ -1,5 +1,9 @@
 # 📊 Interactive Sales Analytics Dashboard
 
+## 🌐 Live Demo
+
+[🚀 Open Live Sales Dashboard](https://sales-dashboard-mkjcfuw4jdmbbssftbvfzw.streamlit.app/)
+
 A practical interactive sales analytics dashboard built with **Python and Streamlit**.
 
 The project demonstrates how raw sales data can be transformed into clear business insights through interactive visualizations and KPIs.
