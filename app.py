@@ -1,43 +1,51 @@
-import streamlit as st
+from pathlib import Path
+
 import pandas as pd
-import numpy as np
+import streamlit as st
 
-st.set_page_config(page_title="Sales Dashboard", page_icon="📊", layout="wide")
 
-st.title("📊 Interactive Analytics Dashboard")
-st.write("Sample dashboard for tracking key performance indicators.")
+st.set_page_config(page_title="Sales Analytics Dashboard", layout="wide")
 
-st.sidebar.header("⚙️ Filters")
-categories = st.sidebar.multiselect(
-    "Select product categories:",
-    options=["Electronics", "Clothing", "Products"],
-    default=["Electronics", "Clothing", "Products"]
+st.title("Sales Analytics Dashboard")
+st.caption("BusinessFlow · Synthetic sales data · 1–30 January 2026")
+st.write("Compare daily revenue across three product categories.")
+
+data_path = Path(__file__).with_name("sample_sales.csv")
+try:
+    sales = pd.read_csv(data_path, parse_dates=["Date"])
+except FileNotFoundError:
+    st.error("The sample sales file is missing.")
+    st.stop()
+except pd.errors.EmptyDataError:
+    st.info("There are no sales records to display.")
+    st.stop()
+
+if sales.empty:
+    st.info("There are no sales records to display.")
+    st.stop()
+
+product_categories = sales.columns.drop("Date").tolist()
+categories = st.multiselect(
+    "Product categories",
+    options=product_categories,
+    default=product_categories,
 )
 
-np.random.seed(42)
-dates = pd.date_range(start="2026-01-01", periods=30, freq="D")
-df = pd.DataFrame({
-    "Date": dates,
-    "Electronics": np.random.randint(100, 500, size=30),
-    "Clothing": np.random.randint(50, 300, size=30),
-    "Products": np.random.randint(200, 600, size=30)
-})
+if not categories:
+    st.info("Select at least one category to display sales.")
+    st.stop()
 
-if categories:
-    total_sales = df[categories].sum().sum()
-    avg_daily = int(df[categories].mean().sum())
+selected = sales[["Date", *categories]]
+total_revenue = selected[categories].sum().sum()
+average_per_day = total_revenue / len(selected)
 
-    col1, col2, col3 = st.columns(3)
-    col1.metric("💰 Total Revenue", f"${total_sales:,}")
-    col2.metric("📈 Average Daily Revenue", f"${avg_daily:,}")
-    col3.metric("📦 Categories Selected", len(categories))
+with st.container(horizontal=True):
+    st.metric("Total revenue", f"${total_revenue:,.0f}", border=True)
+    st.metric("Average daily revenue", f"${average_per_day:,.2f}", border=True)
+    st.metric("Categories selected", len(categories), border=True)
 
-    st.divider()
+st.subheader("Daily revenue by category")
+st.line_chart(selected.set_index("Date"), x_label="Date", y_label="Revenue (USD)")
 
-    st.subheader("📈 Sales by Category")
-    st.line_chart(df.set_index("Date")[categories])
-
-    st.subheader("📄 Raw Data")
-    st.dataframe(df[["Date"] + categories])
-else:
-    st.warning("⚠️ Please select at least one category from the sidebar.")
+st.subheader("Sales records")
+st.dataframe(selected, hide_index=True)
