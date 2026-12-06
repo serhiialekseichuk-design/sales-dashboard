@@ -38,6 +38,6 @@ if categories:
     st.line_chart(df.set_index("Date")[categories])
 
     st.subheader("📄 Raw Data")
-    st.dataframe(df[["Date"] + categories], use_container_width=True)
+    st.dataframe(df[["Date"] + categories])
 else:
     st.warning("⚠️ Please select at least one category from the sidebar.")

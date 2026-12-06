@@ -1,55 +1,24 @@
-# 📊 Interactive Sales Analytics Dashboard
+# Sales Analytics Dashboard · BusinessFlow
 
-## 🌐 Live Demo
+This Streamlit demo uses Python, Pandas and NumPy to explore 30 days of synthetic January 2026 sales. The sidebar filters Electronics, Clothing and Products. The dashboard shows total revenue, the average per day, a daily trend chart and the underlying records.
 
-[🚀 Open Live Sales Dashboard](https://sales-dashboard-mkjcfuw4jdmbbssftbvfzw.streamlit.app/)
+[Open the interactive demo](https://sales-dashboard-mkjcfuw4jdmbbssftbvfzw.streamlit.app/) · [View the portfolio page](https://serhiialekseichuk-design.github.io/sales-analytics-dashboard-portfolio/)
 
-A practical interactive sales analytics dashboard built with **Python and Streamlit**.
+## Example
 
-The project demonstrates how raw sales data can be transformed into clear business insights through interactive visualizations and KPIs.
+![Sales and daily trend for the Electronics category](dashboard-electronics.png)
 
-## 🚀 Features
+With every category selected, the demo shows **$26,885** in total revenue. Select **Electronics** in the sidebar to see **$9,253** across the same 30 days. The figure above shows the daily average to two decimal places. The app displays whole-dollar averages.
 
-- 📈 Sales performance analysis
-- 💰 Revenue KPIs
-- 🔎 Product filtering
-- 📊 Interactive charts
-- 📋 Raw data view
-- ⚡ Interactive Streamlit interface
+## Run locally
 
-## 🛠️ Technologies
+Clone the repository, open a terminal in its folder and run the following commands with Python installed.
 
-- Python
-- Streamlit
-- Pandas
-- Plotly
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-## 💼 Business Use Case
+Open the local URL printed by Streamlit. The application generates its own sample data when it starts. The deployment uses the same category filters and generated records.
 
-This dashboard can help businesses quickly analyze sales performance, identify trends and explore their data without manually processing spreadsheets.
-
-## ▶️ Run the Project
-
-Install the required dependencies:
-
-`pip install -r requirements.txt`
-
-Then run:
-
-`streamlit run app.py`
-
-## 👨‍💻 Author
-
-**Serhii Alekseichuk**
-
-Data Analytics | Python | Excel | SQL | Automation
-
-📍 Switzerland 🇨🇭
-
-## 📬 Contact
-
-Telegram: [@serhii_data](https://t.me/serhii_data)
-
-LinkedIn: [Serhii Alekseichuk](https://www.linkedin.com/in/serhii-alekseichuk-037641407?utm_source=share_via&utm_content=profile&utm_medium=member_android)
-
-Fiverr: [My Fiverr Profile](https://www.fiverr.com/s/99m5Bdd)
+The default view, Electronics-only view and empty-selection warning were checked with Streamlit 1.61.1.
